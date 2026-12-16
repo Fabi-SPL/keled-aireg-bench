@@ -6,6 +6,10 @@ How well does a language model judge whether an AI system meets the EU AI Act? T
 The model reads one excerpt of technical documentation and one article of the Act (9, 10, 12, 14 or 15) and gives a
 compliance score from 1 to 5. The score is compared with the median of three legal experts. There are 120 samples.
 
+**The benchmark uses the AI Act as published in 2024** (Regulation (EU) 2024/1689). Regulation (EU) 2026/1744 has since
+deleted Article 10(5) and moved its content to a new Article 4a. Of the 24 Article 10 excerpts, 12 name that paragraph by
+number. The expert scores refer to the 2024 text, so we keep the authors' article text as it is.
+
 ## Run it
 
 ```bash
