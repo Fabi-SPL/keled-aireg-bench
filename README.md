@@ -1,0 +1,42 @@
+# AIReg-Bench for Inspect
+
+How well does a language model judge whether an AI system meets the EU AI Act? This repository runs
+[AIReg-Bench](https://arxiv.org/abs/2510.01474v3) in [Inspect](https://inspect.aisi.org.uk/).
+
+The model reads one excerpt of technical documentation and one article of the Act (9, 10, 12, 14 or 15) and gives a
+compliance score from 1 to 5. The score is compared with the median of three legal experts. There are 120 samples.
+
+## Run it
+
+```bash
+uv sync
+uv run inspect eval src/aireg_bench/tasks.py --model openai/gpt-6-luna
+```
+
+The first run downloads the authors' files at one fixed commit and checks them against a checksum.
+
+## What it reports
+
+| Metric | Meaning |
+|:-|:-|
+| `quadratic_kappa` | Agreement with the expert median, quadratic weights. The main number of the paper. 0 is chance, 1 is full agreement. |
+| `accuracy` | Share of samples with exactly the expert median. Always answering 5 already gives 0.292. |
+| `mean_absolute_error` | Average distance from the expert median, in points. |
+| `bias` | Average signed distance. Above zero means more lenient than the experts. |
+| `unparsed` | Answers without a readable score. They count as wrong in `accuracy` and are left out of the other metrics. |
+
+## Checked against the paper
+
+`uv run pytest` sends the published answers of the paper's ten models through this scorer. Agreement (Table 2) and exact
+match (Table 3) come out as printed, for all ten. No model is called.
+
+## Read the score with care
+
+- The experts disagree with each other: the paper reports an agreement of 0.651 between them and calls it moderate.
+- A model wrote the 120 excerpts, and they describe invented systems. A good score says nothing about a real firm.
+- We changed nothing in the prompt. Our parser also accepts a score in bold text, which the original script does not.
+- Nothing here is legal advice or evidence of compliance with any law.
+
+## Licences
+
+Code: MIT. The prompt and the data belong to the AIReg-Bench authors, see `NOTICE`.

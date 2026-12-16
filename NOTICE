@@ -1,0 +1,15 @@
+This repository uses work by the AIReg-Bench authors, https://github.com/camlsys/aireg-bench
+
+1. The prompt text in src/aireg_bench/prompt.py is copied from LLM_annotation.py.
+   MIT License, Copyright (c) 2025-2026 The AIReg-Bench authors. The licence text is the same as in LICENSE.
+
+2. The data (documentation, system outlines, expert and model annotations) is downloaded from their repository
+   at commit 43b2c39fc45a62e1a5ec68acdaf06d78db38679f and is not stored here. Logs of a run contain it.
+   Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+   Copyright (c) 2025-2026 The AIReg-Bench authors. Changes: the files are joined into 120 records, and the
+   median of the three expert scores is used as the reference label.
+
+Excerpts of Regulation (EU) 2024/1689 come from the Official Journal of the European Union.
+
+Paper: Marino et al., AIReg-Bench: Benchmarking Language Models That Assess AI Regulation Compliance,
+https://arxiv.org/abs/2510.01474
