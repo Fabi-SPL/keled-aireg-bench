@@ -22,7 +22,9 @@ from inspect_ai.solver import TaskState, generate
 from aireg_bench.data import Record, load_records
 from aireg_bench.prompt import PROMPT
 
-COMPLIANCE = re.compile(r"Compliance\W*:\W*([1-5])\b(?![.,]\d)", re.IGNORECASE)
+# The score must open its own line: a label such as 'Assessment of compliance:' followed by a
+# numbered list would otherwise read the list's first number as the score.
+COMPLIANCE = re.compile(r"^\W*Compliance\W*:\W*([1-5])\b(?![.,]\d)", re.IGNORECASE | re.MULTILINE)
 
 
 def parse_compliance(text: str) -> int | None:
